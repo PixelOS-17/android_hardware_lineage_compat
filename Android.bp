@@ -229,6 +229,29 @@ cc_library_shared {
     vendor: true,
 }
 
+cc_prebuilt_library_shared {
+    name: "libchrome-v37",
+    vendor: true,
+    strip: {
+        none: true,
+    },
+    shared_libs: [
+        "libbase",
+        "libcutils",
+        "liblog",
+        "libc++",
+        "libc",
+        "libm",
+        "libdl",
+    ],
+    target: {
+        android_arm64: {
+            srcs: ["vndk/v37/arm64/libchrome-v37.so"],
+        },
+    },
+    compile_multilib: "64",
+}
+
 cc_library_shared {
     name: "libcodec2_shim",
     shared_libs: [
